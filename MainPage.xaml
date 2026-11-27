@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ExamenP2FrutosRojasVallejoCalderonViteri"
+             x:Class="ExamenP2FrutosRojasVallejoCalderonViteri.MainPage"
+             Title="Catálogo Mágico" BackgroundColor="{StaticResource MagFondo}">
+    <ContentPage.Resources>
+        <!-- Tema cyan y blanco centralizado en la página. -->
+        <Color x:Key="MagFondo">#F0FCFF</Color>
+        <Color x:Key="MagBlanco">#FFFFFF</Color>
+        <Color x:Key="MagCyan">#00CDE8</Color>
+        <Color x:Key="MagOscuro">#073B4C</Color>
+        <Color x:Key="MagTexto">#14677A</Color>
+        <Color x:Key="MagBorde">#BBEDF4</Color>
+        <Style x:Key="MagTitulo" TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource MagOscuro}" />
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="LineBreakMode" Value="WordWrap" />
+        </Style>
+        <Style x:Key="MagSubtitulo" TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource MagTexto}" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style x:Key="MagLista" TargetType="ListView">
+            <Setter Property="BackgroundColor" Value="{StaticResource MagBlanco}" />
+            <Setter Property="SeparatorColor" Value="{StaticResource MagBorde}" />
+            <Setter Property="HasUnevenRows" Value="False" />
+            <Setter Property="RowHeight" Value="66" />
+            <Setter Property="MinimumHeightRequest" Value="100" />
+        </Style>
+    </ContentPage.Resources>
+
+    <!-- Grid mantiene la lista desplazable sin otro ScrollView. -->
+    <Grid Padding="24,20" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="18"
+          MaximumWidthRequest="1040" HorizontalOptions="Fill">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <VerticalStackLayout Spacing="3">
+                <Label Text="LUMOS / ARCHIVO MÁGICO" FontSize="12" FontAttributes="Bold"
+                       CharacterSpacing="2" TextColor="{StaticResource MagTexto}" />
+                <Label Text="Una colección extraordinaria" FontSize="12"
+                       TextColor="{StaticResource MagTexto}" />
+            </VerticalStackLayout>
+            <Border Grid.Column="1" BackgroundColor="{StaticResource MagCyan}"
+                    StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="14,8">
+                <Label Text="✦" FontSize="24" TextColor="{StaticResource MagOscuro}"
+                       VerticalOptions="Center" />
+            </Border>
+        </Grid>
+        <Border Grid.Row="1" BackgroundColor="{StaticResource MagBlanco}"
+                Stroke="{StaticResource MagBorde}" StrokeShape="RoundRectangle 20" Padding="22">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="EL MUNDO MÁGICO, A UN TOQUE" FontSize="10"
+                       FontAttributes="Bold" CharacterSpacing="1.6" TextColor="{StaticResource MagTexto}" />
+                <Label Text="Catálogo Mágico: Hechiceros y Reliquias" Style="{StaticResource MagTitulo}" />
+                <BoxView Color="{StaticResource MagCyan}" HeightRequest="4"
+                         WidthRequest="56" HorizontalOptions="Start" />
+                <Label Text="Toca un hechicero o una reliquia para conocerlo"
+                       Style="{StaticResource MagSubtitulo}" />
+            </VerticalStackLayout>
+        </Border>
+        <Grid Grid.Row="2" RowDefinitions="Auto,*" RowSpacing="10">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Explora el catálogo" FontSize="18" FontAttributes="Bold"
+                       TextColor="{StaticResource MagOscuro}" />
+                <Label Grid.Column="1" x:Name="lblCantidad" FontSize="12"
+                       TextColor="{StaticResource MagTexto}" VerticalOptions="Center" />
+            </Grid>
+            <Border Grid.Row="1" BackgroundColor="{StaticResource MagBlanco}"
+                    Stroke="{StaticResource MagBorde}" StrokeShape="RoundRectangle 16" Padding="8">
+                <!-- TextCell enlaza las dos propiedades del modelo Producto. -->
+                <ListView x:Name="lvCatalogo" Style="{StaticResource MagLista}"
+                          ItemTapped="lvCatalogo_ItemTapped" AutomationId="CatalogoLista">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:Producto">
+                            <TextCell Text="{Binding Name}" Detail="{Binding Description}"
+                                      TextColor="{StaticResource MagOscuro}"
+                                      DetailColor="{StaticResource MagTexto}" />
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Border>
+        </Grid>
+        <Label Grid.Row="3" Text="✦  Draco dormiens nunquam titillandus  ✦"
+               FontSize="11" TextColor="{StaticResource MagTexto}" HorizontalTextAlignment="Center" />
+    </Grid>
+</ContentPage>
