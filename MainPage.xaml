@@ -81,7 +81,8 @@
                 </ListView>
             </Border>
         </Grid>
-        <Label Grid.Row="3" Text="✦  Draco dormiens nunquam titillandus  ✦"
+        <Label Grid.Row="3" Text="Grupo 3"
                FontSize="11" TextColor="{StaticResource MagTexto}" HorizontalTextAlignment="Center" />
     </Grid>
 </ContentPage>
+
