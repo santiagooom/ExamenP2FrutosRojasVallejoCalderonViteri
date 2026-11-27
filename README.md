@@ -26,5 +26,10 @@ Requiere .NET 10 y la carga de trabajo .NET MAUI. Para Android se necesita adem√
 
 ListView y TextCell est√°n marcados como obsoletos en MAUI 10; se conservan porque el examen los solicita expresamente. Las advertencias CS0618 son esperadas.
 
+## Informe
+[Descargar informe final](Informe_Grupo_3_Entrega.docx)
+
 ## Entrega del grupo
-Antes de entregar, registrar los aportes reales de cada integrante con sus propias cuentas, publicar el repositorio y completar su enlace en el Word. No se atribuyen roles ni commits a integrantes que no los hayan realizado.
+Repositorio: https://github.com/santiagooom/ExamenP2FrutosRojasVallejoCalderonViteri
+
+Registrar los aportes reales de cada integrante con sus propias cuentas. No se atribuyen roles ni commits a integrantes que no los hayan realizado.
